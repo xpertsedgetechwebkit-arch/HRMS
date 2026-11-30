@@ -1,0 +1,862 @@
+[
+  {
+    "path": ".env.example",
+    "sha256": "ac4f54d60a3c646f5f1331ca4b5e2339c83b921248181318d8fccbe2136d1338",
+    "size": 1981
+  },
+  {
+    "path": ".gitignore",
+    "sha256": "0070f97a4ea1dbc52f8f0f0b8aa82e47d81afa5cac75d43148ef8c6e941de5b2",
+    "size": 343
+  },
+  {
+    "path": "API.md",
+    "sha256": "3fd36796742eb98870a9fc784342def84b7539abc10ae5ea07416ea74f6ad244",
+    "size": 11682
+  },
+  {
+    "path": "AUTH-SETUP.md",
+    "sha256": "e9a988a295d78d45dab92e1b98bc672ecd5d8bfa00b34047ba86d6522977a36c",
+    "size": 5118
+  },
+  {
+    "path": "BACKEND-COMPLETE-GUIDE.md",
+    "sha256": "23d5f17a6c009b44a1e064a53f7ec2d2d321d69fc9152d6a8821d17e04bc5c61",
+    "size": 60083
+  },
+  {
+    "path": "backend/.mvn/wrapper/maven-wrapper.properties",
+    "sha256": "b0e7995e6522a43fb50b482c0ae81bf639fe7b290d11015c9cb3367f99f1bbb8",
+    "size": 166
+  },
+  {
+    "path": "backend/mvnw",
+    "sha256": "c31b9938f5f17e2608f068c50bb5ada01465c1d8039f7e729d6e2b70126d31d4",
+    "size": 11791
+  },
+  {
+    "path": "backend/mvnw.cmd",
+    "sha256": "bddeecd8b479696fb18394c3347cf6cd97ae87a2272d5cd20beb4cabe85f65fe",
+    "size": 8293
+  },
+  {
+    "path": "backend/pom.xml",
+    "sha256": "97d7c9964e42bd311e0d2b9e7f31b45a5503ee0632fa7202aa9a49b2f3f2d3d7",
+    "size": 2425
+  },
+  {
+    "path": "backend/src/main/java/com/xpertsedge/hrms/AdminAuthService.java",
+    "sha256": "3880085b1f0be805a04ec45537a580cbf6235ff2889ba419df51c0d8e06612a3",
+    "size": 2477
+  },
+  {
+    "path": "backend/src/main/java/com/xpertsedge/hrms/Alias.java",
+    "sha256": "72007a55906c1bc187bbf983aad5f727d52bc88d7ed2877e3b72a8a16cd5b5e8",
+    "size": 325
+  },
+  {
+    "path": "backend/src/main/java/com/xpertsedge/hrms/AliasRepo.java",
+    "sha256": "2d718926c16b29c2e685796456cc337b0ea328520887ec2727f33c9293d15f00",
+    "size": 194
+  },
+  {
+    "path": "backend/src/main/java/com/xpertsedge/hrms/ApiController.java",
+    "sha256": "28369d4428101c0001986dfe98e3ad2727eb6d711778d8e21e8a9622cefeab32",
+    "size": 13351
+  },
+  {
+    "path": "backend/src/main/java/com/xpertsedge/hrms/ApiErrors.java",
+    "sha256": "840b4bcf2455b3ed575d4ad0b147af286671660d9ec7965f011eca61a11a1c42",
+    "size": 553
+  },
+  {
+    "path": "backend/src/main/java/com/xpertsedge/hrms/AppNotification.java",
+    "sha256": "4423f269d66b73028cb20c4d83b73dfea19dddd45f5e90ec99c7d618485b47e2",
+    "size": 400
+  },
+  {
+    "path": "backend/src/main/java/com/xpertsedge/hrms/AppUser.java",
+    "sha256": "19617ed840fec132d91ce2185fd80f5eadacdc855f90d96cef7795f21f719f55",
+    "size": 479
+  },
+  {
+    "path": "backend/src/main/java/com/xpertsedge/hrms/AuthInterceptor.java",
+    "sha256": "f522864117de36bfdd44870d42282589a4dacbeabf03a0ae0fa222756fb84467",
+    "size": 3120
+  },
+  {
+    "path": "backend/src/main/java/com/xpertsedge/hrms/AuthSession.java",
+    "sha256": "b00e24d7d4a6e994fa09d0fecff2cbdfda4b2a34de96ac66942dd97e1eade29e",
+    "size": 245
+  },
+  {
+    "path": "backend/src/main/java/com/xpertsedge/hrms/AuthSessionRepo.java",
+    "sha256": "61357297b10d3aecfe8972a281d8972fc06b0ceeed5b5c90a132a357454af649",
+    "size": 277
+  },
+  {
+    "path": "backend/src/main/java/com/xpertsedge/hrms/BasicValidation.java",
+    "sha256": "efcddc562fe3ed4a92bd78c158d7032177209c69eee5561f723706ce9229f2f0",
+    "size": 1795
+  },
+  {
+    "path": "backend/src/main/java/com/xpertsedge/hrms/DataSeeder.java",
+    "sha256": "e21537a38147e179f52555a10e0f00d27844987c206212f583f2725fa81cd689",
+    "size": 2829
+  },
+  {
+    "path": "backend/src/main/java/com/xpertsedge/hrms/Department.java",
+    "sha256": "b46f3f79dd051ba1aa122618d345a707ff1da42596169e1a320124c5f5053fb5",
+    "size": 429
+  },
+  {
+    "path": "backend/src/main/java/com/xpertsedge/hrms/DepartmentRepo.java",
+    "sha256": "68a105c0a61427ef1adab9debe3b0c798d3f98842ba7b1dbb60fda06a005af78",
+    "size": 203
+  },
+  {
+    "path": "backend/src/main/java/com/xpertsedge/hrms/DisconnectedMailProvider.java",
+    "sha256": "98891cc5b98a1c95e99c95efd9949305a0398a09b921f845c763dfc97fc78930",
+    "size": 819
+  },
+  {
+    "path": "backend/src/main/java/com/xpertsedge/hrms/Employee.java",
+    "sha256": "1b13eabcdd0096c512b9e8eadb153efc58fc61c04278e3f06db578d9645b25d0",
+    "size": 709
+  },
+  {
+    "path": "backend/src/main/java/com/xpertsedge/hrms/EmployeeRepo.java",
+    "sha256": "f9b748aaf8cf8f8f5c1b0b02700939996c66742dbecf5429f5bfd3c56bd478d4",
+    "size": 287
+  },
+  {
+    "path": "backend/src/main/java/com/xpertsedge/hrms/GmailAccount.java",
+    "sha256": "d50a7ed60a2e78de2ca0d7c70081f94cc1d48e058e9c6d9d6ffb6145ea8c1474",
+    "size": 776
+  },
+  {
+    "path": "backend/src/main/java/com/xpertsedge/hrms/GmailAccountRepo.java",
+    "sha256": "30d537253c7d4e19a41ac4a1f3f589cfe017aa9382259fcfa1320a0578cf1454",
+    "size": 324
+  },
+  {
+    "path": "backend/src/main/java/com/xpertsedge/hrms/GmailApi.java",
+    "sha256": "2db26791a0792c89d617c789fc84a43030cfcb5a074a2623f0985f63f7f656d2",
+    "size": 14781
+  },
+  {
+    "path": "backend/src/main/java/com/xpertsedge/hrms/GmailController.java",
+    "sha256": "f67705207b88bf012073b1d8a3c110c9641b0591295d4770c9fc6a19b03cbd6e",
+    "size": 4408
+  },
+  {
+    "path": "backend/src/main/java/com/xpertsedge/hrms/GmailSmtp.java",
+    "sha256": "7f0739018b646900f194bd461a3383d032f32e35c102fee37a8a1f7484e87c88",
+    "size": 4157
+  },
+  {
+    "path": "backend/src/main/java/com/xpertsedge/hrms/GmailSync.java",
+    "sha256": "4b295887ecd27ff00785e9606f5f08c038a54c2c5fe806fe42ce52eb0575fea4",
+    "size": 9037
+  },
+  {
+    "path": "backend/src/main/java/com/xpertsedge/hrms/GmailSyncScheduler.java",
+    "sha256": "e1356c3b338858d8afb9f0573fb819b3220ade33d09c4ffcb6c943502c1027b9",
+    "size": 988
+  },
+  {
+    "path": "backend/src/main/java/com/xpertsedge/hrms/GmailTokenCrypto.java",
+    "sha256": "737c810fe44cf163acd884f2b9ae5512cf5cb6aa8bfb5ab6f0c69dde3a0ae79c",
+    "size": 3274
+  },
+  {
+    "path": "backend/src/main/java/com/xpertsedge/hrms/HrController.java",
+    "sha256": "9e050414bc1f516efe07cbd1074270ed4dbb271fffb167201b4b0cd2f3e5ef21",
+    "size": 4940
+  },
+  {
+    "path": "backend/src/main/java/com/xpertsedge/hrms/JwtService.java",
+    "sha256": "dc7732196adf5e3bcc034b1418b29746ef6b2a6fc23d4b1d13c096fc96130e0f",
+    "size": 3496
+  },
+  {
+    "path": "backend/src/main/java/com/xpertsedge/hrms/LocalMailBridge.java",
+    "sha256": "a6fe21dbcbe877b50ba26d6fd428da4ad7ee422d03792af0485f195f156d4c3f",
+    "size": 8069
+  },
+  {
+    "path": "backend/src/main/java/com/xpertsedge/hrms/LoginAttempt.java",
+    "sha256": "59090a5e8b0b1c0cc6eecfbc091c69237138821111e3e51ce2051acc866c80a8",
+    "size": 203
+  },
+  {
+    "path": "backend/src/main/java/com/xpertsedge/hrms/LoginAttemptRepo.java",
+    "sha256": "47b6ce92e86ff4da0e5f33d952e50ac78223fc8c0dc028776076240d7957d7e2",
+    "size": 171
+  },
+  {
+    "path": "backend/src/main/java/com/xpertsedge/hrms/Mailbox.java",
+    "sha256": "cdf91b4fb486a0e58c57ff28bb840ae153310c196a09ad43e8b554a827e96903",
+    "size": 608
+  },
+  {
+    "path": "backend/src/main/java/com/xpertsedge/hrms/MailboxRepo.java",
+    "sha256": "8581d768541d15b47147700f812b3b77e51f01ba866236e91f522f7547907010",
+    "size": 282
+  },
+  {
+    "path": "backend/src/main/java/com/xpertsedge/hrms/MailCalendarEvent.java",
+    "sha256": "f6d0b8c1223b50b23fe05141b7f6d80c88f5454d9abbfdc8798f568f97474f5b",
+    "size": 463
+  },
+  {
+    "path": "backend/src/main/java/com/xpertsedge/hrms/MailCalendarEventRepo.java",
+    "sha256": "fa511d4629f00533534056537789887124f89c69128b885e1989f7ac749637a6",
+    "size": 320
+  },
+  {
+    "path": "backend/src/main/java/com/xpertsedge/hrms/MailContact.java",
+    "sha256": "347440a429d066a04fb3c344a868104529c885cea750d09f42f089de78d808fe",
+    "size": 453
+  },
+  {
+    "path": "backend/src/main/java/com/xpertsedge/hrms/MailContactRepo.java",
+    "sha256": "55b85fa33940a3a5a3fb10dd1b791708dd020cac03471659b1d8c99d28e91e4a",
+    "size": 292
+  },
+  {
+    "path": "backend/src/main/java/com/xpertsedge/hrms/MailerSendInboundController.java",
+    "sha256": "6200a12bd7d9415c6d4a8bb3ee442cd7cd6a85443392af64cf3606a5758ff650",
+    "size": 7587
+  },
+  {
+    "path": "backend/src/main/java/com/xpertsedge/hrms/MailerSendTransport.java",
+    "sha256": "00159cbb0ac8f89e92fb039d0f993c9c6f86156b93954e034fb3b2e0f4a03c1c",
+    "size": 3267
+  },
+  {
+    "path": "backend/src/main/java/com/xpertsedge/hrms/MailMfa.java",
+    "sha256": "19ac4ab6602f4b882e5f7b2f3e16786396987c4ae67173616311a05e98d510aa",
+    "size": 4896
+  },
+  {
+    "path": "backend/src/main/java/com/xpertsedge/hrms/MailMime.java",
+    "sha256": "42acdf424c743ba3cb92c5d9f131ae45b90fc4943f6646e5079e6b2a3b2bc4d7",
+    "size": 882
+  },
+  {
+    "path": "backend/src/main/java/com/xpertsedge/hrms/MailModulesController.java",
+    "sha256": "ee017d0742af55f47524ec7370f2d264b369f267e4115c2dbfcea1ef91a32180",
+    "size": 5644
+  },
+  {
+    "path": "backend/src/main/java/com/xpertsedge/hrms/MailNamespace.java",
+    "sha256": "44181d70014ef738158716ff7784a7cdc4634e4bd77f496b46cbf5cc6cafb4c6",
+    "size": 118
+  },
+  {
+    "path": "backend/src/main/java/com/xpertsedge/hrms/MailNamespaceRepo.java",
+    "sha256": "3f24767115832c2631286ea34d295401ef410a341e9a16fb5ffc3eeb089dd9c8",
+    "size": 321
+  },
+  {
+    "path": "backend/src/main/java/com/xpertsedge/hrms/MailPreference.java",
+    "sha256": "f9fcde6cdc153de15999d14e38eeabe46d476f01f7da10cb5ea3f4faa31f7b34",
+    "size": 446
+  },
+  {
+    "path": "backend/src/main/java/com/xpertsedge/hrms/MailPreferenceRepo.java",
+    "sha256": "af31e03a1ae8fd28ded6861fa5b43393ac0539a34c8c5d16782cffb2e7003752",
+    "size": 150
+  },
+  {
+    "path": "backend/src/main/java/com/xpertsedge/hrms/MailProvider.java",
+    "sha256": "2458b644dabda12734e692f53c8aacb884bf0d04cf9fb542fe60e99478e2126d",
+    "size": 220
+  },
+  {
+    "path": "backend/src/main/java/com/xpertsedge/hrms/MailScheduler.java",
+    "sha256": "a21c875f3b7a4ee3735291a9e051da6b9222664eecd184dfab48b84314a1c6f7",
+    "size": 1067
+  },
+  {
+    "path": "backend/src/main/java/com/xpertsedge/hrms/MailSecurity.java",
+    "sha256": "53777a8cdfa24ffe3cd65a27e717c6e6819080cbc7e546363cd6f17004f0bc6f",
+    "size": 404
+  },
+  {
+    "path": "backend/src/main/java/com/xpertsedge/hrms/MailSecurityController.java",
+    "sha256": "48e0c6fab88f09d257de48387e6aa3558ab0029cf82f953fe8bef7faef12f4e0",
+    "size": 2718
+  },
+  {
+    "path": "backend/src/main/java/com/xpertsedge/hrms/MailSecurityRepo.java",
+    "sha256": "7a20a610dea7e8f4dea610aa610ded539944ea5d2e0dafb9e1033866fe464e61",
+    "size": 305
+  },
+  {
+    "path": "backend/src/main/java/com/xpertsedge/hrms/MailTransport.java",
+    "sha256": "2262cb01877c6e9ab858b324ab4bc6366fe7f73e241638163119e059f60dbfa7",
+    "size": 437
+  },
+  {
+    "path": "backend/src/main/java/com/xpertsedge/hrms/NotificationRepo.java",
+    "sha256": "b347bff0bf4942dfb47083f913bc2640776cc9aee8fafc336669760fdbd5fc53",
+    "size": 696
+  },
+  {
+    "path": "backend/src/main/java/com/xpertsedge/hrms/NotificationService.java",
+    "sha256": "7f63044520e775adffbdf9cc83bff98de11e768ff120be5b3a5a387134d198e8",
+    "size": 620
+  },
+  {
+    "path": "backend/src/main/java/com/xpertsedge/hrms/OrgController.java",
+    "sha256": "6499699b819ed80151fc9043c4427cd64351b6a94c692f243860c505ee144222",
+    "size": 4852
+  },
+  {
+    "path": "backend/src/main/java/com/xpertsedge/hrms/RequestLogFilter.java",
+    "sha256": "01285dc5287ea8d219d2c863785b50464cdf8d05dae84d4e54e0e94a761e19df",
+    "size": 1888
+  },
+  {
+    "path": "backend/src/main/java/com/xpertsedge/hrms/UserRepo.java",
+    "sha256": "34f19d519ba4e9f8a8291b3e89991ca4705b9731d3ebc350b50b57a838b31e4b",
+    "size": 592
+  },
+  {
+    "path": "backend/src/main/java/com/xpertsedge/hrms/WebConfig.java",
+    "sha256": "5cd6545855718c150714260b4608e816a750530879e956619ba8f52cac458d5f",
+    "size": 1524
+  },
+  {
+    "path": "backend/src/main/java/com/xpertsedge/hrms/WebmailAttachment.java",
+    "sha256": "a5db9390e105881640c42ee0a4567917405eceaf738ebea83fdfc57bfedd06b2",
+    "size": 433
+  },
+  {
+    "path": "backend/src/main/java/com/xpertsedge/hrms/WebmailAttachmentRepo.java",
+    "sha256": "2d3137ee8ee6df96c8344b3dbee35b734f1a4bfbf3298145d05b80652e6cf683",
+    "size": 528
+  },
+  {
+    "path": "backend/src/main/java/com/xpertsedge/hrms/WebmailAuth.java",
+    "sha256": "b4292ab53ce6a2dad0e41449b240f8b8927c6ce61e1e4f8f63efd74eeb83d8f3",
+    "size": 7249
+  },
+  {
+    "path": "backend/src/main/java/com/xpertsedge/hrms/WebmailBodyLimitFilter.java",
+    "sha256": "dfe959348280b8fc7a47e33e480da7bf75fc541366d7e03731cf4598c46fdb80",
+    "size": 1565
+  },
+  {
+    "path": "backend/src/main/java/com/xpertsedge/hrms/WebmailController.java",
+    "sha256": "b2b63850f7a255ba8b6f052230dc4175bb7988f14ea3491d06c9c1d54938dfa0",
+    "size": 19984
+  },
+  {
+    "path": "backend/src/main/java/com/xpertsedge/hrms/WebmailDeletedCapture.java",
+    "sha256": "8759b0d249079307b8e852d2c648b8edd0805436905f679b4211a7a8e17885af",
+    "size": 170
+  },
+  {
+    "path": "backend/src/main/java/com/xpertsedge/hrms/WebmailDeletedCaptureRepo.java",
+    "sha256": "2201008de2ae0cc1239a6c57374dbf6e310e8a7948fe22a79a4446d4d8b42ad7",
+    "size": 166
+  },
+  {
+    "path": "backend/src/main/java/com/xpertsedge/hrms/WebmailFiles.java",
+    "sha256": "1b308f1d7806c9762dfa7e956c95b98479278b694d9a296d0b0fb63b9e702d13",
+    "size": 4002
+  },
+  {
+    "path": "backend/src/main/java/com/xpertsedge/hrms/WebmailMessage.java",
+    "sha256": "01e6e187eb0012c62b407eb34a32bafba4e4b2340997e3f152e165d5d780dae2",
+    "size": 1559
+  },
+  {
+    "path": "backend/src/main/java/com/xpertsedge/hrms/WebmailMessageRepo.java",
+    "sha256": "3a9a812602ef589a24326c1b29d5aa80809f895f21ce3ecea09786b88b52d5fd",
+    "size": 827
+  },
+  {
+    "path": "backend/src/main/java/com/xpertsedge/hrms/WebmailSession.java",
+    "sha256": "706c2a1e005258c48020dfc4905744c1feef63a9f0958f9c3436bc2a2908a9c1",
+    "size": 311
+  },
+  {
+    "path": "backend/src/main/java/com/xpertsedge/hrms/WebmailSessionRepo.java",
+    "sha256": "4c0a061bf8fb497c6b4312e2ff4eabe6a9eb4761f42bab65992a14fe46a66fcc",
+    "size": 401
+  },
+  {
+    "path": "backend/src/main/java/com/xpertsedge/hrms/WebsiteLeadController.java",
+    "sha256": "a28f7a3354c6f030ee1093633fe0d7891f39d8efbb39d76b6b77196a4ae01c0f",
+    "size": 6728
+  },
+  {
+    "path": "backend/src/main/java/com/xpertsedge/hrms/XpertsEdgeHrmsApplication.java",
+    "sha256": "dd28f3e49693a928d23998dcdd490297d50df8ff450971020beb0d193f7d91e7",
+    "size": 374
+  },
+  {
+    "path": "backend/src/main/resources/application-gmail-api.properties",
+    "sha256": "df899bd6b49a8b02cb24488fa55583bce04a572c442a4133a6536c1d510fd597",
+    "size": 300
+  },
+  {
+    "path": "backend/src/main/resources/application-gmail.properties",
+    "sha256": "5b98178aaf604e74d351639e4993d365aaa068147018b2475843f64c282a9211",
+    "size": 98
+  },
+  {
+    "path": "backend/src/main/resources/application-local-mail.properties",
+    "sha256": "4ce1d5613f4c92f35e40bc8dcdca040bcb83be7c9fda2319075f7d05eed6653c",
+    "size": 178
+  },
+  {
+    "path": "backend/src/main/resources/application-mysql.properties",
+    "sha256": "b08fd606cedb13d0182fc9102be9fff86e77d65c9c78867558e05810be2278d5",
+    "size": 596
+  },
+  {
+    "path": "backend/src/main/resources/application-prod.properties",
+    "sha256": "b66dcbeae4afa90aef1a64adff64f560a436a67b3372209916a3fbed6b6bcded",
+    "size": 262
+  },
+  {
+    "path": "backend/src/main/resources/application.properties",
+    "sha256": "4deff0a0181f836e5071564d9a5e3e5be186368f00016830aa01a9b7f036b19f",
+    "size": 1952
+  },
+  {
+    "path": "backend/src/main/resources/db/migration/V1__initial_schema.sql",
+    "sha256": "3eca4a08c555189647a45d45acfcfc12d1fa8dc33f9c61ba0f1c7977d3f5c951",
+    "size": 1586
+  },
+  {
+    "path": "backend/src/main/resources/db/migration/V10__webmail_starred.sql",
+    "sha256": "c088fe7bc34078c936c62354b34e208651c41d5dbefa8a0829fe30bb0ef43bd3",
+    "size": 79
+  },
+  {
+    "path": "backend/src/main/resources/db/migration/V2__notification_and_session_indexes.sql",
+    "sha256": "d6170f97efdeb4dcbe9d5b310a683c60a83b0cdfd0b69da417c4591902f8df27",
+    "size": 410
+  },
+  {
+    "path": "backend/src/main/resources/db/migration/V3__mail_integrity_constraints.sql",
+    "sha256": "2b11a2e5401dc65955e8bd4280456265352a72816934ebd17769c378dc0d4a60",
+    "size": 352
+  },
+  {
+    "path": "backend/src/main/resources/db/migration/V4__basic_hr_and_user_roles.sql",
+    "sha256": "7577cd0f7b09eebee515a7584b2425764d3eae29f165f8ecab3f2db8aff92f58",
+    "size": 1266
+  },
+  {
+    "path": "backend/src/main/resources/db/migration/V5__local_webmail.sql",
+    "sha256": "b42d5e8fed602b8c36a92552315e723829517eecc8549f038768f661e710966d",
+    "size": 962
+  },
+  {
+    "path": "backend/src/main/resources/db/migration/V6__mail_actions_and_attachments.sql",
+    "sha256": "1698a756797908f8125861aecf9e1d8ca980a54e3548d97a0db161d49599c9f8",
+    "size": 1656
+  },
+  {
+    "path": "backend/src/main/resources/db/migration/V7__personal_mail_modules.sql",
+    "sha256": "00f52de9b98489e2570daefd4c65cc7b124ef8d9b8bed9d064cc5502626df54c",
+    "size": 1679
+  },
+  {
+    "path": "backend/src/main/resources/db/migration/V8__gmail_oauth.sql",
+    "sha256": "7223ac625ccc2341fc851865bf520cd9983d969f8abb59afd22f8549adba1167",
+    "size": 715
+  },
+  {
+    "path": "backend/src/main/resources/db/migration/V9__mailersend_provider.sql",
+    "sha256": "b57984ded3810cf73df0371b0936d366c03defc05f00c82203a1c10b4f163b28",
+    "size": 155
+  },
+  {
+    "path": "backend/src/main/resources/db/mysql/V1__mysql_schema.sql",
+    "sha256": "6941b67da0dcc22cbf8ae52431d2b1a6fd9af4dba5b980e0d3c67919638e5a39",
+    "size": 3365
+  },
+  {
+    "path": "backend/src/main/resources/db/mysql/V2__local_webmail.sql",
+    "sha256": "9624899dcda1a4de664196c5d42e652fa645dc67eb1bfdbad7f0aebba327487c",
+    "size": 921
+  },
+  {
+    "path": "backend/src/main/resources/db/mysql/V3__mail_actions_and_attachments.sql",
+    "sha256": "594df2bc2d4dff9a156a35534659689b4f03cfd675c21018022052c4dd34e735",
+    "size": 1631
+  },
+  {
+    "path": "backend/src/main/resources/db/mysql/V4__personal_mail_modules.sql",
+    "sha256": "c6f5a9052ba0ec1cf46fbd577a57d059b7521d5e1f7e68c3e438ad89b2fa668c",
+    "size": 1623
+  },
+  {
+    "path": "backend/src/main/resources/db/mysql/V5__gmail_oauth.sql",
+    "sha256": "90e2ca9298928e5aa5d7d46573d3cd7400650821d7c5ffd768ea049d25de0077",
+    "size": 742
+  },
+  {
+    "path": "backend/src/main/resources/db/mysql/V6__mailersend_provider.sql",
+    "sha256": "5063ae67f5179f3e5aafb2db9e29424d85965442630ff4b7309416dd3b7f6276",
+    "size": 160
+  },
+  {
+    "path": "backend/src/main/resources/db/mysql/V7__webmail_starred.sql",
+    "sha256": "c088fe7bc34078c936c62354b34e208651c41d5dbefa8a0829fe30bb0ef43bd3",
+    "size": 79
+  },
+  {
+    "path": "backend/src/main/resources/db/mysql/V8__mailbox_access_role.sql",
+    "sha256": "b7a1c8423a6735eaffa686a645db513e22c2d4476984933d9b5f9c49fb3d814c",
+    "size": 211
+  },
+  {
+    "path": "backend/src/test/java/com/xpertsedge/hrms/ApplicationSchemaTest.java",
+    "sha256": "428a1cfdd4ec3641ab0d4e7897d4d5926764714ff0dc0b5fd6c5f6ada20b3ea9",
+    "size": 1179
+  },
+  {
+    "path": "backend/src/test/java/com/xpertsedge/hrms/ExistingDatabaseMigrationTest.java",
+    "sha256": "7fcbbe851d6839e068b3ec3643884725b6e7ded18c21bed536a20cd0b153b5cb",
+    "size": 2925
+  },
+  {
+    "path": "backend/src/test/java/com/xpertsedge/hrms/GmailOAuthTest.java",
+    "sha256": "1c569e53439555c0baf3870efffbed03344e8a57d07fdc95e16c55c294170c55",
+    "size": 7181
+  },
+  {
+    "path": "backend/src/test/java/com/xpertsedge/hrms/GmailSmtpTest.java",
+    "sha256": "37cd0f96093ecabc1cf215bffc747810095b06248e48dde36ed0c3c0c2632057",
+    "size": 1888
+  },
+  {
+    "path": "backend/src/test/java/com/xpertsedge/hrms/HealthLoggingTest.java",
+    "sha256": "f83bc76d7a1515b46e6352e4c44c6e2d4f2859b431d6ef3d0ad053a9157b6617",
+    "size": 4792
+  },
+  {
+    "path": "backend/src/test/java/com/xpertsedge/hrms/MigrationTest.java",
+    "sha256": "d788959cef2fad05b74d611c6291a88a0a4bc33ec1c579ed6438ddfac410feb1",
+    "size": 5327
+  },
+  {
+    "path": "backend/src/test/java/com/xpertsedge/hrms/MySqlSchemaTest.java",
+    "sha256": "f049ab08c60a5ce4fcaeb28c57031140a5197a9a12d576b50957739922d89a49",
+    "size": 3272
+  },
+  {
+    "path": "backend/src/test/java/com/xpertsedge/hrms/WebmailFeaturesTest.java",
+    "sha256": "a6e4e312b05a0fc57f026c7fa05a673e9e5be9a19669561773456f46ac5ab35d",
+    "size": 12851
+  },
+  {
+    "path": "backend/src/test/resources/legacy-hibernate-schema.sql",
+    "sha256": "0dd2cc7f4ec2cdfbb5a8b079ec92c6531ba1f4966da973356a729d24f17f9877",
+    "size": 1266
+  },
+  {
+    "path": "change-admin-password.ps1",
+    "sha256": "9b1d82acef7f8dcd7ffd9bef8729b18fee073e3fdff820ed4e74ade054cb27aa",
+    "size": 1794
+  },
+  {
+    "path": "check-api-client.mjs",
+    "sha256": "466b86ba68140b3794495e90ffdc3cae34134442d13b67fe30162a5f21e89ed6",
+    "size": 1597
+  },
+  {
+    "path": "check-api.ps1",
+    "sha256": "29c10fdf2f7ee0df96ddd7ac11b809eb2089f68a29d8795b776ec86a8fa90ec1",
+    "size": 4387
+  },
+  {
+    "path": "check-auth.mjs",
+    "sha256": "b2f8998d387f543e3ab52c68960f1ec0accf808770221b4e7d80a12ad72a37f8",
+    "size": 4233
+  },
+  {
+    "path": "check-basic-modules.mjs",
+    "sha256": "41206d8a23e62c50f7d3048205762fa61d96d96e62067415c7079d28da702578",
+    "size": 5258
+  },
+  {
+    "path": "check-gmail-api.mjs",
+    "sha256": "99765cea988be2fe919fc5a808bb6fc500cde25eb1f4949f03bb0f462e0542fe",
+    "size": 7771
+  },
+  {
+    "path": "check-local-mail-features.mjs",
+    "sha256": "08790c806e9fb40adeed42ef09fcc2562dd0c034d09c4773ecf8a5e2e960be79",
+    "size": 15705
+  },
+  {
+    "path": "check-local-webmail.mjs",
+    "sha256": "e0443626f1deda5e8c66e95c338c4794a6e7e67d065b5b7714498f6d6172f3d8",
+    "size": 6452
+  },
+  {
+    "path": "check-mail-modules.mjs",
+    "sha256": "b5a011bf631f87a25141f19914214fa7b03210cfcf294c1477be717e3b03c3dd",
+    "size": 6682
+  },
+  {
+    "path": "check-mail.mjs",
+    "sha256": "6cb917bf46457b96c1c64d0f0c4c25c1e9d4b2eb5ea97f40290c8cc40110bc7e",
+    "size": 4820
+  },
+  {
+    "path": "check-password-rotation.mjs",
+    "sha256": "062e0182f4357de2332477852ce5133f4f1c1372c90886312389223f0c43febf",
+    "size": 1574
+  },
+  {
+    "path": "check-production-auth.mjs",
+    "sha256": "8121111e7aa8a9c4e5e2e95bba730d7da8bd7bde80c04f89d1f28f57c946d44e",
+    "size": 1748
+  },
+  {
+    "path": "DATABASE-MIGRATIONS.md",
+    "sha256": "3afcf42afe9720579d426e73d18725f362110543c380ffe959e7b2b009ea7978",
+    "size": 5609
+  },
+  {
+    "path": "frontend/index.html",
+    "sha256": "15c35f9517dec69d5532a6b04d3ce40fa5065ed1e9c21fe6fc7a4055080192f2",
+    "size": 492
+  },
+  {
+    "path": "frontend/package-lock.json",
+    "sha256": "b4b7ca3ed0f74c36f6e75621d594f4c511a745e7a80a2c547b23d980afc51874",
+    "size": 57266
+  },
+  {
+    "path": "frontend/package.json",
+    "sha256": "4cbcc4e330dfa3f11b8b916320a16a1ea91a8e0eb1640dcb017f1e769b241778",
+    "size": 321
+  },
+  {
+    "path": "frontend/public/logo-full.png",
+    "sha256": "817f4132a63f263c3490e7340fe78628ebade39569a4c57d15cc6c5fa4781b07",
+    "size": 75582
+  },
+  {
+    "path": "frontend/public/logo.png",
+    "sha256": "2a855f0ab40ffd1bd06b9d6094196dd0d464d4b108983b4574048e045825539b",
+    "size": 43225
+  },
+  {
+    "path": "frontend/src/api.js",
+    "sha256": "84a9ed71547ced3302eed59a5ba1a19f5ba5c068bde550832eee03b775847988",
+    "size": 1304
+  },
+  {
+    "path": "frontend/src/App.jsx",
+    "sha256": "388f7c12e0fb19595e87e688b15783f84b076578dd6eb7e4d6327ac2b27ecf22",
+    "size": 26800
+  },
+  {
+    "path": "frontend/src/AuthParts.jsx",
+    "sha256": "ff10b812cf80c0f95390bd8da104a84d6bb7f4af25dcfbe7f0f6d493f8e8e4a9",
+    "size": 5187
+  },
+  {
+    "path": "frontend/src/BasicModules.jsx",
+    "sha256": "9ac000a008079d51d43e6edd1c0303f18c4c24daa54396d74ad03b5c7866fad6",
+    "size": 10898
+  },
+  {
+    "path": "frontend/src/brand-colors.css",
+    "sha256": "a13b45f311fcfdde38be5a5d69613364c305dbaffcd629b1c532a768a49e971e",
+    "size": 3460
+  },
+  {
+    "path": "frontend/src/GmailPanel.jsx",
+    "sha256": "5a559bb091b5ca071de7dc24883c144bef8cb9afd6ba7736444126e468dacec6",
+    "size": 3405
+  },
+  {
+    "path": "frontend/src/icons.js",
+    "sha256": "feedf140e230faee0f7eccbd0d9735a0a071eb71e1c8dfac39309b090b60e5d0",
+    "size": 2170
+  },
+  {
+    "path": "frontend/src/mail-model.mjs",
+    "sha256": "8e80cd1a8234f6afb53849c5100772df2ab7737a00adb1d8915203b9b0cd12d5",
+    "size": 1904
+  },
+  {
+    "path": "frontend/src/MailModules.jsx",
+    "sha256": "3b8b9bc1cea09b922a10a1b946b84af30a5de68edd22037309149f9e6dd1059b",
+    "size": 6557
+  },
+  {
+    "path": "frontend/src/MailSecurityPanel.jsx",
+    "sha256": "20d68cb4ad9ccbd25fc4745bc7821b1c12b513f24eb9153e27a215162c7f471b",
+    "size": 2137
+  },
+  {
+    "path": "frontend/src/main.jsx",
+    "sha256": "e489b39138cf634406ab0c2e02271357e50227432add14f4f36b82381bcaac08",
+    "size": 202
+  },
+  {
+    "path": "frontend/src/styles.css",
+    "sha256": "ac1b7c7f00ef044dfded52643dd907b62b4c8f7034e7d2af4046f40f9f5dbfa5",
+    "size": 17376
+  },
+  {
+    "path": "frontend/src/theme.css",
+    "sha256": "5e917c1e6b87db79cc0263652ddb9e89d0d185a472aed6065de7896ab19816f4",
+    "size": 57380
+  },
+  {
+    "path": "frontend/src/webmail.css",
+    "sha256": "5872b1bba39970b83b914adb732de5dd9f6f96dad9b46bc6ea290504e3f6569c",
+    "size": 39012
+  },
+  {
+    "path": "frontend/src/Webmail.jsx",
+    "sha256": "35cd79ba69703ef835d60e2dcddb43e212bafb25d62abd09e2631d9582d2dc06",
+    "size": 32757
+  },
+  {
+    "path": "frontend/test/api.test.mjs",
+    "sha256": "fc7d7fdfeb437e2b958ee6493164a89fc03086a77a07ec261c8925475ef53116",
+    "size": 2716
+  },
+  {
+    "path": "frontend/test/mail-model.test.mjs",
+    "sha256": "78aabe904da4ca8b1181b62afc2004285e9eda47ed1cbff4b836dddf0c1b1e52",
+    "size": 2517
+  },
+  {
+    "path": "frontend/vite.config.js",
+    "sha256": "da445c3426130b390e539ef59999b247b6b51e68752a7ea5c6647e997089de24",
+    "size": 257
+  },
+  {
+    "path": "GIT-PUSH.md",
+    "sha256": "d1b7faf99191e739bdacd3ea2a538f47674c49aa738cf0083a24509309d0ce11",
+    "size": 2342
+  },
+  {
+    "path": "GMAIL-SMTP.md",
+    "sha256": "631cd3d2d67918373406cfceca32af2ce65be9d71591e7dcafb88df83863b4e1",
+    "size": 4054
+  },
+  {
+    "path": "HANDOVER.md",
+    "sha256": "74d47e766787ce32a336ed4462be8ba034e1a1dc94909036ebff70f2e79caa9f",
+    "size": 4694
+  },
+  {
+    "path": "HEALTH-LOGGING.md",
+    "sha256": "304438066b38235fbd910dcdfcbcd8866aa9d2254561a03783e19213a0e310e0",
+    "size": 3477
+  },
+  {
+    "path": "java-runtime.mjs",
+    "sha256": "2524044202af6a2763a22fa7cf52b5c1c80418ccdd1d0ae4f26b265a9fd77658",
+    "size": 542
+  },
+  {
+    "path": "KNOWN-LIMITATIONS.md",
+    "sha256": "7f3aa0a7187bb05dcecebfd7ff628290eb7a17424d3edc2f7d438a045257aac0",
+    "size": 3918
+  },
+  {
+    "path": "LOCAL-MAIL.md",
+    "sha256": "8c1b99df48ec5cc8880c42a57b87a20a8f68c4e8e38dfe03b86fcdeac56795a0",
+    "size": 9124
+  },
+  {
+    "path": "MAIL-PROVIDER-INTEGRATION.md",
+    "sha256": "438247cf677e88b50959bae50721c657b8adb37ecdcc5eee00a7279274baf4ad",
+    "size": 1479
+  },
+  {
+    "path": "MYSQL-SETUP.md",
+    "sha256": "c57a4e167f03289f83f87fbe09c89095ad75e9947c64405e7e92816eb77904d8",
+    "size": 5390
+  },
+  {
+    "path": "package-source.ps1",
+    "sha256": "de0c6ef93df5cbe2fa33ff8779a7942dcecf32d2e1cd8a9dfa4506826c96fb84",
+    "size": 3203
+  },
+  {
+    "path": "package.json",
+    "sha256": "0fa06255992395c8a107da389e85fd01f9ba17030d35503d1e3b6454ceccab2b",
+    "size": 110
+  },
+  {
+    "path": "README.md",
+    "sha256": "3a08d3798721df88353a9f93f34043cb0c048739e12e944e44baa4080e1980b4",
+    "size": 4868
+  },
+  {
+    "path": "run-password-rotation.mjs",
+    "sha256": "e81d21569078d615357b0e6eabcb56a724eaa559f6d6d73689435529e2e100f2",
+    "size": 2108
+  },
+  {
+    "path": "start-frontend-gmail.ps1",
+    "sha256": "c0a463288d423cf7c4856612bafdc9e6ae2954b6cb685c32779e02a1dcc83811",
+    "size": 579
+  },
+  {
+    "path": "start-gmail-api.ps1",
+    "sha256": "4791fdf2af4082dd734fce9a288b794528ef24f954a45dbeef782f61f287de63",
+    "size": 2036
+  },
+  {
+    "path": "start-gmail.ps1",
+    "sha256": "bdc88e73ca8d0843b7e1fda9b779c954efbd3dc2becb91aa1dc8f67cd64c7276",
+    "size": 1644
+  },
+  {
+    "path": "start-local-mail.ps1",
+    "sha256": "f110da5c7db26476f71697514073d9a01592b5f1252f094c0ea823ca0adde835",
+    "size": 1837
+  },
+  {
+    "path": "start-mailersend.ps1",
+    "sha256": "69db29fd0508dc81c64928b8c9848a76aff627e13986515127cd61d3bfcafc85",
+    "size": 3231
+  },
+  {
+    "path": "start-mysql.ps1",
+    "sha256": "6679e04924d41bf2f1e9ae5cf7be9b40d44ffffb4a586efacd1d1af36db389d8",
+    "size": 1960
+  },
+  {
+    "path": "TEST-RESULTS.md",
+    "sha256": "372937d89e9a14e4a76f18c14d38a289cbfadf284fbdc52e2be20471f8f070fe",
+    "size": 10943
+  },
+  {
+    "path": "TESTING.md",
+    "sha256": "22466114bf6d527164a9a2327b5f88964ae3f571ee262156bb1e3294284807ac",
+    "size": 3103
+  },
+  {
+    "path": "verification-results.json",
+    "sha256": "934f1f7a3eec3f8436c51d043148e36f84d62c2ca77e99506e175b5c455b3642",
+    "size": 1483
+  },
+  {
+    "path": "verify.mjs",
+    "sha256": "48e2ba6b5abf2ba8277475e0ddc184250fffe331856e6ef3ca9b5d3b30035a8a",
+    "size": 2183
+  }
+]
