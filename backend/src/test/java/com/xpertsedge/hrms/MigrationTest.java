@@ -29,17 +29,17 @@ class MigrationTest {
     sql("ALTER SEQUENCE mailbox_seq RESTART WITH 1001");
   }
   @Test void freshInstallAndRestart() throws Exception {
-    assertEquals(10,flyway(false).migrate().migrationsExecuted);
+    assertEquals(11,flyway(false).migrate().migrationsExecuted);
     assertEquals(0,flyway(false).migrate().migrationsExecuted);
     flyway(false).validate();
-    assertEquals(10,number("SELECT COUNT(*) FROM \"flyway_schema_history\" WHERE \"success\"=true AND \"version\" IS NOT NULL"));
+    assertEquals(11,number("SELECT COUNT(*) FROM \"flyway_schema_history\" WHERE \"success\"=true AND \"version\" IS NOT NULL"));
   }
   @Test void existingDatabaseRequiresExplicitAdoption() throws Exception {
     legacy(); assertThrows(FlywayException.class,()->flyway(false).migrate());
     assertEquals(1,number("SELECT COUNT(*) FROM mailbox"));
   }
   @Test void adoptionPreservesRecordsAndSequences() throws Exception {
-    legacy(); assertEquals(10,flyway(true).migrate().migrationsExecuted);
+    legacy(); assertEquals(11,flyway(true).migrate().migrationsExecuted);
     for(String table:List.of("app_user","mailbox","mail_alias","app_notification","auth_session","login_attempt")) assertEquals(1,number("SELECT COUNT(*) FROM "+table));
     assertEquals(1001,number("SELECT NEXT VALUE FOR mailbox_seq"));
     assertEquals(1,number("SELECT COUNT(*) FROM app_user WHERE password_hash='preserved-password-hash'"));
@@ -53,7 +53,7 @@ class MigrationTest {
   @Test void adoptionAddsTablesMissingFromTheOriginalZip() throws Exception {
     legacy();
     for(String table:List.of("app_notification","auth_session","login_attempt","mail_namespace")) sql("DROP TABLE "+table);
-    assertEquals(10,flyway(true).migrate().migrationsExecuted);
+    assertEquals(11,flyway(true).migrate().migrationsExecuted);
     assertEquals(1,number("SELECT COUNT(*) FROM mailbox"));
     assertEquals(0,number("SELECT COUNT(*) FROM auth_session"));
     assertEquals(0,number("SELECT COUNT(*) FROM app_notification"));
@@ -65,7 +65,7 @@ class MigrationTest {
   }
   @Test void cleanIsDisabled() { flyway(false).migrate(); assertThrows(FlywayException.class,()->flyway(false).clean()); }
   @Test void editedMigrationFailsChecksumValidation(@TempDir Path folder) throws Exception {
-    for(String file:List.of("V1__initial_schema.sql","V2__notification_and_session_indexes.sql","V3__mail_integrity_constraints.sql","V4__basic_hr_and_user_roles.sql","V5__local_webmail.sql","V6__mail_actions_and_attachments.sql","V7__personal_mail_modules.sql","V8__gmail_oauth.sql","V9__mailersend_provider.sql","V10__webmail_starred.sql")) {
+    for(String file:List.of("V1__initial_schema.sql","V2__notification_and_session_indexes.sql","V3__mail_integrity_constraints.sql","V4__basic_hr_and_user_roles.sql","V5__local_webmail.sql","V6__mail_actions_and_attachments.sql","V7__personal_mail_modules.sql","V8__gmail_oauth.sql","V9__mailersend_provider.sql","V10__webmail_starred.sql","V11__mailbox_access_role.sql")) {
       try(var stream=getClass().getResourceAsStream("/db/migration/"+file)) { Files.copy(Objects.requireNonNull(stream),folder.resolve(file)); }
     }
     Flyway f=Flyway.configure().dataSource(url,"sa","").locations("filesystem:"+folder).load(); f.migrate();

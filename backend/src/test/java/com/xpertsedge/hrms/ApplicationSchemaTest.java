@@ -18,7 +18,7 @@ class ApplicationSchemaTest {
   @Autowired UserRepo users;
   @Autowired MailboxRepo mailboxes;
   @Test void flywaySchemaPassesHibernateValidationAndBootstrap() {
-    assertEquals("10",flyway.info().current().getVersion().toString());
+    assertEquals("11",flyway.info().current().getVersion().toString());
     assertTrue(users.findByEmail("schema-test@example.invalid").isPresent());
     assertEquals(0,mailboxes.count());
   }
