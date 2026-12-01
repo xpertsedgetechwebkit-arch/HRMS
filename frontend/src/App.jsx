@@ -16,7 +16,13 @@ const APPS = [
 ];
 const I = ({n}) => <span style={{display: 'inline-flex'}} dangerouslySetInnerHTML={{__html: ic[n]}}/>;
 const Logo = () => <div className="logo">{LOGO_URL ? <img src={LOGO_URL} alt={TENANT}/> : TENANT[0].toUpperCase()}</div>;
-const currentView = () => location.hash === '#/home' ? 'home' : APPS.some(a => location.hash === '#/' + a.id) ? location.hash.slice(2) : 'webmail';
+const currentView = () => {
+  if (location.hash === '#/webmail') return 'webmail';
+  if (location.hash === '#/home' || location.hash === '') return 'home';
+
+  const app = APPS.find(item => location.hash === '#/' + item.id);
+  return app ? app.id : 'home';
+};
 const canOpen=(user,id)=>id==='webmail'||user.role==='ADMIN'||id==='hrms'&&['HR_ADMIN','EMPLOYEE'].includes(user.role)||id==='mail'&&user.role==='MAIL_ADMIN';
 const userInitials = user => {
   const parts = (user.name || '').trim().split(/\s+/).filter(Boolean);
@@ -65,7 +71,7 @@ export default function App() {
   if (view === 'home') return <Home user={user} out={out} go={setView}/>;
   const app = APPS.find(a => a.id === view);
   return <Shell user={user} out={out} go={setView} app={app}>
-    {!canOpen(user,view)?<div className="page"><h1>Access restricted</h1><p>Your role does not have access to this module.</p><button className="btn" onClick={()=>setView('home')}>Back to home</button></div>:view==='hrms'?<HrModule user={user}/>:view==='org'?<OrganizationModule user={user}/>:view === 'mail' ? <Mail go={setView}/> : <div className="soon"><div className="tile" style={{background: app.c, color: app.f}}><I n={app.i}/></div>
+      {!canOpen(user,view)?<div className="page"><h1>Access restricted</h1><p>Your role does not have access to this module.</p><button className="btn" onClick={()=>setView('home')}>Back to home</button></div>:view==='hrms'?<HrModule user={user}/>:view==='org'?<OrganizationModule user={user}/>:view === 'mail' ? <Mail go={setView} user={user}/> : <div className="soon"><div className="tile" style={{background: app.c, color: app.f}}><I n={app.i}/></div>
       <h2>{app.n} is coming soon</h2><p style={{color: 'var(--mut)'}}>{app.d}. This app isn’t set up yet.</p>
       <button className="btn dark" onClick={() => setView('home')}>Back to apps</button></div>}
   </Shell>;
@@ -85,8 +91,9 @@ function Login({onDone}) {
     <form className="xe-form" onSubmit={submit}>
       <label htmlFor="em">Work email</label>
       <input id="em" className="xe-input" type="email" autoComplete="username" placeholder={`you@${DOM}`} required value={f.email} onChange={e => setF({...f, email: e.target.value})}/>
-      <div className="xe-row"><label htmlFor="pw">Password</label><button type="button" className="xe-link" onClick={() => setHelp(!help)}>Forgot password?</button></div>
+      <label htmlFor="pw">Password</label>
       <PasswordField id="pw" value={f.password} onChange={e => setF({...f, password: e.target.value})}/>
+      <div className="xe-forgot-row"><button type="button" className="xe-link" onClick={() => setHelp(!help)}>Forgot password?</button></div>
       {help && <div className="xe-help" role="status">Ask your admin to reset your password.</div>}
       <button className="xe-submit" disabled={busy}>{busy && <Spinner/>}{busy ? 'Signing in…' : 'Sign in'}</button>
     </form>
@@ -131,7 +138,10 @@ function Clock() {
 }
 
 function Home({user, out, go}) {
+  const [theme,setTheme]=useState(()=>localStorage.getItem('xe_portal_theme')==='dark'?'dark':'light');
+  useEffect(()=>{document.documentElement.dataset.theme=theme;localStorage.setItem('xe_portal_theme',theme);},[theme]);
   const h = new Date().getHours(), g = h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening';
+  const motivation = h < 12 ? 'Start with focus. Build momentum that lasts.' : h < 17 ? 'Keep moving forward. Every task creates progress.' : 'Finish strong. Tomorrow starts with today’s work.';
   const available = APPS.filter(app => canOpen(user,app.id));
   return <div className="wrap portal-home">
     <header className="portal-header">
@@ -139,8 +149,11 @@ function Home({user, out, go}) {
       <div className="portal-actions"><Bell cls="portal-bell"/><button className="portal-signout" onClick={out}>Sign out</button></div>
     </header>
     <section className="hero" aria-label="Welcome">
+      <button type="button" className="portal-theme-toggle" aria-label={theme==='dark'?'Switch to light mode':'Switch to dark mode'} title={theme==='dark'?'Switch to light mode':'Switch to dark mode'} aria-pressed={theme==='dark'} onClick={()=>setTheme(value=>value==='dark'?'light':'dark')}>
+        {theme==='dark'?<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5"/></svg>:<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z"/></svg>}
+      </button>
       <div className="date">{new Date().toLocaleDateString('en-GB', {weekday: 'long', day: 'numeric', month: 'long'})}</div>
-      <h1 className="greet">{g}, <b>{user.name}</b></h1><p className="hero-ready">You have {available.length} apps ready.</p><Clock/>
+      <h1 className="greet">{g}, <b>{user.name}</b></h1><p className="hero-ready">{motivation}</p><Clock/>
     </section>
     <section className="apps" aria-labelledby="apps-title"><h3 id="apps-title">Your apps <span>{available.length}</span></h3>
       <div className="grid">{available.map(app => <button key={app.id} className="app" onClick={() => go(app.id)}>
@@ -167,7 +180,7 @@ function Shell({user, out, go, app, children}) {
         </div></div></div>{children}</div></div>;
 }
 
-function Mail({go}) {
+function Mail({go,user}) {
   const mutationLock=useRef(false), [mutating,setMutating]=useState(false);
   const loadSequence=useRef(0);
   const [tab, setTab] = useState('mail'), [boxes, setBoxes] = useState([]), [aliases, setAliases] = useState([]), [m, setM] = useState(null);
@@ -200,8 +213,9 @@ function Mail({go}) {
         <div className="stat"><span>Storage usage unavailable</span><span><b style={{color: 'var(--ink)'}}>{boxes.length}</b> mailbox records</span><span>Connect a provider to sync storage and quotas.</span></div></div>
       <div className="box"><div className="bh">Mailboxes<button className="btn dark" disabled={mutating || loading || !!loadError} onClick={() => setM({t: 'new'})}>+ New mailbox</button></div>
         {!loading && !loadError && !boxes.length && <div className="empty"><h4>No mailboxes yet</h4><p>Create your first mailbox record using New mailbox.</p></div>}
-        <div className="tw"><table><thead><tr><th>ADDRESS</th><th>STORAGE</th><th>STATUS</th><th></th></tr></thead><tbody>
+        <div className="tw"><table><thead><tr><th>ADDRESS</th><th>ACCESS</th><th>STORAGE</th><th>STATUS</th><th></th></tr></thead><tbody>
           {boxes.map(b => <tr key={b.id}><td>{b.address}@{DOM}<small>{b.displayName}</small></td>
+            <td><span className="st">{String(b.accessRole || 'EMPLOYEE').replace('_',' ')}</span></td>
             <td><small>Usage unavailable · Requested quota: {b.quotaGb} GB</small></td>
             <td><span className="st s">{b.active ? 'LOCAL ONLY' : 'SUSPENDED LOCALLY'}</span></td>
             <td><div className="acts"><button className="ic" disabled={mutating} aria-label="Edit mailbox" onClick={() => setM({t: 'edit', b})}><I n="edit"/></button>
@@ -214,11 +228,11 @@ function Mail({go}) {
         {aliases.map(a => <tr key={a.id}><td>{a.alias}@{DOM}</td><td>{a.target}@{DOM}</td><td><div className="acts"><button className="btn" disabled={mutating} onClick={() => setM({t:'aliasEdit',b:a})}>Edit alias</button><button className="ic" disabled={mutating} aria-label={`Delete alias ${a.alias}`} onClick={() => setM({t:'aliasDel',b:a})}>✕</button></div></td></tr>)}</tbody></table></div>
       : <div className="empty"><div className="c"><I n="list"/></div><h4>No aliases yet</h4><p>{boxes.length ? 'Create an alias record for an existing mailbox.' : 'Create a mailbox first, then add aliases.'}</p>
         <button className="btn dark" disabled={mutating || loading || !!loadError || !boxes.length} onClick={() => setM({t: 'alias'})}>+ New alias</button></div>}</div>}
-    {m && <MailModal m={m} boxes={boxes} act={act} close={() => setM(null)}/>}</div>;
+    {m && <MailModal m={m} boxes={boxes} actorRole={user.role} act={act} close={() => setM(null)}/>}</div>;
 }
 
-function MailModal({m, boxes, act, close}) {
-  const b = m.b, [f, setF] = useState({address: '', displayName: b?.displayName || '', quotaGb: b?.quotaGb || 2, password: gen(), alias: b?.alias || '', target: b?.target || boxes[0]?.address || '', confirm: ''});
+function MailModal({m, boxes, actorRole, act, close}) {
+  const b = m.b, [f, setF] = useState({address: '', displayName: b?.displayName || '', accessRole: b?.accessRole || 'EMPLOYEE', quotaGb: b?.quotaGb || 2, password: gen(), alias: b?.alias || '', target: b?.target || boxes[0]?.address || '', confirm: ''});
   const [err, setErr] = useState(''), [busy, setBusy] = useState(false), set = k => e => setF({...f, [k]: e.target.value});
   useEffect(() => {
     const previous = document.activeElement, dialog = document.querySelector('.md');
@@ -252,7 +266,7 @@ function MailModal({m, boxes, act, close}) {
   const dom = <span style={{whiteSpace: 'nowrap', color: 'var(--mut)'}}>@{DOM}</span>;
   return <div className="ov" onClick={e => !busy && e.target === e.currentTarget && close()} onKeyDown={e => { if (e.key === 'Escape' && !busy) close(); }}><form className="md" role="dialog" aria-modal="true" aria-labelledby="mail-dialog-title" onSubmit={e => { e.preventDefault(); go(); }}><h3 id="mail-dialog-title">{T[0]}</h3><fieldset disabled={busy} style={{border: 0, padding: 0, margin: 0, minWidth: 0}}>
     {m.t === 'new' && <><label htmlFor="mail-address">Address</label><div style={{display: 'flex', gap: 8, alignItems: 'center'}}><input id="mail-address" maxLength="64" value={f.address} onChange={set('address')} placeholder="name"/>{dom}</div></>}
-    {(m.t === 'new' || m.t === 'edit') && <><label htmlFor="mail-name">Display name</label><input id="mail-name" maxLength="200" value={f.displayName} onChange={set('displayName')}/><label htmlFor="mail-quota">Quota (GB)</label><input id="mail-quota" type="number" min="1" max="1000" step="1" value={f.quotaGb} onChange={set('quotaGb')}/></>}
+    {(m.t === 'new' || m.t === 'edit') && <><label htmlFor="mail-name">Display name</label><input id="mail-name" maxLength="200" value={f.displayName} onChange={set('displayName')}/>{m.t === 'new' && <><label htmlFor="mail-access">Account access</label><select id="mail-access" value={f.accessRole} onChange={set('accessRole')}><option value="EMPLOYEE">Employee — Webmail and employee HRMS access</option>{actorRole === 'ADMIN' && <><option value="MAIL_ADMIN">Mail admin — manage mailboxes and aliases</option><option value="HR_ADMIN">HR admin — HRMS employee administration</option><option value="ADMIN">Admin — all HRMS applications</option></>}</select><small>This creates a linked HRMS account with the same initial password. Change an existing account’s role in Organization.</small></>}<label htmlFor="mail-quota">Quota (GB)</label><input id="mail-quota" type="number" min="1" max="1000" step="1" value={f.quotaGb} onChange={set('quotaGb')}/></>}
     {(m.t === 'new' || m.t === 'reset') && <><label htmlFor="mail-password">{m.t === 'new' ? 'Initial password' : 'New password'}</label><input id="mail-password" autoComplete="new-password" value={f.password} onChange={set('password')}/></>}
     {m.t === 'reset' && <p>{b.address}@{DOM}</p>}
     {m.t === 'del' && <><p>This removes the local record {b.address}@{DOM} and its aliases. Type the address to confirm.</p><input aria-label="Confirm mailbox address" value={f.confirm} onChange={set('confirm')}/></>}
