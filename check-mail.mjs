@@ -12,7 +12,7 @@ async function call(path,method='GET',body,status=200) {
 await call('/me','GET',undefined,401);
 await call('/auth/login','POST',{email:'admin@example.invalid',password:'DisposableTestOnly@2026'});
 assert.deepEqual(await call('/notifications'),[]);
-const seed={address:'first',displayName:'First',quotaGb:2,password:'LocalOnly@123'};
+const seed={address:'first',displayName:'First',quotaGb:2,password:'LocalOnly@123',accessRole:'EMPLOYEE'};
 const first=await call('/mail/mailboxes','POST',seed);
 const second=await call('/mail/mailboxes','POST',{...seed,address:'second'});
 assert.equal(first.passwordHash,undefined);
