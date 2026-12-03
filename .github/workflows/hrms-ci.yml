@@ -67,3 +67,60 @@ jobs:
           path: release/
           retention-days: 7
           if-no-files-found: error
+
+      - name: Stage production release
+        if: github.event_name == 'push' && github.ref == 'refs/heads/ci/hrms-production-deploy'
+        env:
+          PROD_HOST: ${{ secrets.HRMS_PROD_HOST }}
+          PROD_USER: ${{ secrets.HRMS_PROD_USER }}
+          PROD_KEY: ${{ secrets.HRMS_PROD_SSH_KEY }}
+          PROD_KNOWN_HOSTS: ${{ secrets.HRMS_PROD_KNOWN_HOSTS }}
+        run: |
+          set -euo pipefail
+          : "${PROD_HOST:?Missing HRMS_PROD_HOST}"
+          : "${PROD_USER:?Missing HRMS_PROD_USER}"
+          : "${PROD_KEY:?Missing HRMS_PROD_SSH_KEY}"
+          : "${PROD_KNOWN_HOSTS:?Missing HRMS_PROD_KNOWN_HOSTS}"
+
+          ssh_dir=$(mktemp -d)
+          trap 'rm -rf "$ssh_dir"' EXIT
+          printf '%s\n' "$PROD_KEY" > "$ssh_dir/key"
+          printf '%s\n' "$PROD_KNOWN_HOSTS" > "$ssh_dir/known_hosts"
+          chmod 600 "$ssh_dir/key" "$ssh_dir/known_hosts"
+
+          ssh_options=(-i "$ssh_dir/key" -o BatchMode=yes -o StrictHostKeyChecking=yes -o "UserKnownHostsFile=$ssh_dir/known_hosts" -o ConnectTimeout=15)
+
+          release_id="${GITHUB_SHA}-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          bundle="hrms-${release_id}.tar.gz"
+          tar -czf "$bundle" -C release .
+
+          scp "${ssh_options[@]}" "$bundle" \
+            "$PROD_USER@$PROD_HOST:/home/ubuntu/$bundle"
+
+          ssh "${ssh_options[@]}" "$PROD_USER@$PROD_HOST" \
+            bash -se -- "$release_id" <<'REMOTE'
+          release_id="$1"
+          case "$release_id" in
+            ''|*[!a-f0-9-]*) exit 1 ;;
+          esac
+
+          bundle="/home/ubuntu/hrms-${release_id}.tar.gz"
+          staging=$(mktemp -d)
+          trap 'rm -rf "$staging"' EXIT
+          tar -xzf "$bundle" -C "$staging"
+          test -s "$staging/app.jar"
+          test -s "$staging/frontend.tar.gz"
+
+          backend="/opt/hrms/releases/$release_id"
+          frontend="/var/www/hrms/releases/$release_id"
+
+          sudo install -d -o root -g hrms -m 750 "$backend"
+          sudo install -o root -g hrms -m 640 "$staging/app.jar" "$backend/app.jar"
+          sudo install -d -o root -g root -m 755 "$frontend"
+          sudo tar --no-same-owner -xzf "$staging/frontend.tar.gz" -C "$frontend"
+          sudo chmod -R a+rX "$frontend"
+          sudo test -s "$frontend/index.html"
+          rm -f "$bundle"
+
+          echo "Release staged successfully: $release_id"
+          REMOTE
